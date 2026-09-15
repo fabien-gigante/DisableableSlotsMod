@@ -22,6 +22,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.CrafterSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -48,7 +49,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 		this.player = inventory.player;
 	}
 
-	@Inject(method="slotClicked", at=@At(value="HEAD"))
+	@Inject(method="Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", at=@At(value="HEAD"))
 	private void onSlotClick(Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
 		if (slot instanceof DisableableSlot && !slot.hasItem() && !this.player.isSpectator()) {
 			switch (input) {
@@ -63,7 +64,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 				default:
 			}
 		}
-	}
+	}	
 
 	public boolean isSlotEnabled(int id) {
          return !(this.menu instanceof IDisableableSlots slots) || slots.isSlotEnabled(id); 
