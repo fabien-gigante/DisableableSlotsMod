@@ -12,8 +12,13 @@ public class DisableableSlot extends Slot {
 		this.menu = handler;
 	}
 
+	// Vanilla naming (CrafterSlot#isDisabled)
+	public boolean isDisabled() {
+		return this.menu.isSlotDisabled(this.index);
+	}
+
 	@Override
 	public boolean mayPlace(ItemStack stack) {
-		return menu.isSlotEnabled(this.index) && super.mayPlace(stack);
+		return !this.isDisabled() && super.mayPlace(stack);
 	}    
 }

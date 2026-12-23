@@ -18,8 +18,10 @@ public interface IDisableableSlots {
 	public default boolean isSlotDisabled(int id) { return !isSlotEnabled(id); }
 
 	public void setSlotEnabled(int id, boolean enabled);
-	public default void enableSlot(int id) { this.setSlotEnabled(id, true);}
-	public default void disableSlot(int id) { this.setSlotEnabled(id, false);}
+	// Vanilla naming (CrafterMenu#setSlotState)
+	public default void setSlotState(int id, boolean enabled) { this.setSlotEnabled(id, enabled); }
+	public default void enableSlot(int id) { this.setSlotState(id, true); }
+	public default void disableSlot(int id) { this.setSlotState(id, false); }
 
 	public default BitsContainerData getDisableableSlots() { return null; }
 	public default int countSlotsEnabled(boolean enabled) {
