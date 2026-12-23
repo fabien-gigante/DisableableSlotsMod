@@ -26,9 +26,9 @@ public abstract class DispenserMenuMixin extends AbstractContainerMenu implement
 
 	protected DispenserMenuMixin(MenuType<?> type, int syncId) { super(type, syncId); }
 
-	@Redirect(method = "add3x3GridSlots", at = @At(value = "NEW", target = "(Lnet/minecraft/world/Container;III)Lnet/minecraft/world/inventory/Slot;", ordinal = 0))
-	private Slot newSlot(Container inventory, int id, int x, int y) {
-		return new DisableableSlot(inventory, id, x, y, this);
+	@Redirect(method = "add3x3GridSlots", at = @At(value = "NEW", target = "(Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;)Lnet/minecraft/world/inventory/Slot;", ordinal = 0))
+	private Slot newSlot(Container inventory, int id, int x, int y, Slot.Section section) {
+		return new DisableableSlot(inventory, id, x, y, section, this);
 	}
 
 	@Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;)V", at = @At("TAIL"))

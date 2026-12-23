@@ -7,8 +7,8 @@ import net.minecraft.world.item.ItemStack;
 public class DisableableSlot extends Slot {
 	protected final IDisableableSlots menu;
 
-	public DisableableSlot(Container inventory, int index, int x, int y, IDisableableSlots handler) {
-		super(inventory, index, x, y);
+	public DisableableSlot(Container inventory, int index, int x, int y, Slot.Section section, IDisableableSlots handler) {
+		super(inventory, index, x, y, section);
 		this.menu = handler;
 	}
 

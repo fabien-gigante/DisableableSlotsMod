@@ -25,9 +25,9 @@ public abstract class HopperMenuMixin extends AbstractContainerMenu implements I
 
 	protected HopperMenuMixin(MenuType<?> type, int syncId) { super(type, syncId); }
 
-	@Redirect(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;)V", at = @At(value = "NEW", target = "(Lnet/minecraft/world/Container;III)Lnet/minecraft/world/inventory/Slot;", ordinal = 0))
-	private Slot newSlot(Container container, int id, int x, int y) {
-		return new DisableableSlot(container, id, x, y, this);
+	@Redirect(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;)V", at = @At(value = "NEW", target = "(Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;)Lnet/minecraft/world/inventory/Slot;", ordinal = 0))
+	private Slot newSlot(Container container, int id, int x, int y, Slot.Section section) {
+		return new DisableableSlot(container, id, x, y, section, this);
 	}
 
 	@Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;)V", at = @At("TAIL"))
