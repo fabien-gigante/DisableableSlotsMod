@@ -20,6 +20,6 @@ public abstract class ServerGamePacketListenerImplMixin {
 	private void onContainerSlotStateChanged(ServerboundContainerSlotStateChangedPacket packet, CallbackInfo ci) {
 		if (!this.player.isSpectator() && packet.containerId() == this.player.containerMenu.containerId)
 			if (this.player.containerMenu instanceof IDisableableSlots menu)
-				menu.setSlotEnabled(packet.slotId(), packet.newState());
+				menu.setSlotState(packet.slotId(), packet.newState());
 	}
 }

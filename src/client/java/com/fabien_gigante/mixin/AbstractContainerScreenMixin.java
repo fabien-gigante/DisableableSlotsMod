@@ -70,13 +70,13 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 		}
 	}	
 
-	public boolean isSlotEnabled(int id) {
-         return !(this.menu instanceof IDisableableSlots slots) || slots.isSlotEnabled(id); 
+	public boolean isSlotDisabled(int id) {
+         return this.menu instanceof IDisableableSlots slots && slots.isSlotDisabled(id);
     }
 
-	public void setSlotEnabled(int id, boolean enabled) {
+	public void setSlotState(int id, boolean enabled) {
         if (!(this.menu instanceof IDisableableSlots slots)) return;
-		slots.setSlotEnabled(id, enabled);
+		slots.setSlotState(id, enabled);
 		handleSlotStateChanged(id, this.menu.containerId, enabled);
 		float f = enabled ? 1.0F : 0.75F;
 		this.player.playSound((SoundEvent)SoundEvents.UI_BUTTON_CLICK.value(), 0.4F, f);

@@ -39,11 +39,11 @@ public abstract class DispenserMenuMixin extends AbstractContainerMenu implement
 
 	public BitsContainerData getDisableableSlots() { return this.disabledSlots; }
 
-	public boolean isSlotEnabled(int slot) {
-		return slot >= 0 && slot < SLOT_COUNT ? this.disabledSlots.get(slot) == 0 : true;
+	public boolean isSlotDisabled(int slot) {
+		return slot >= 0 && slot < SLOT_COUNT && this.disabledSlots.get(slot) != 0;
 	}
 
-	public void setSlotEnabled(int id, boolean enabled) {
+	public void setSlotState(int id, boolean enabled) {
 		this.disabledSlots.set(id, enabled ? 0 : 1);
 		this.broadcastChanges();
 	}

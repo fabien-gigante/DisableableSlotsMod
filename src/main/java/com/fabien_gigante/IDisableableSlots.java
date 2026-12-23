@@ -14,12 +14,11 @@ public interface IDisableableSlots {
         return stack;
     }
 
-	public boolean isSlotEnabled(int id);
-	public default boolean isSlotDisabled(int id) { return !isSlotEnabled(id); }
+	public boolean isSlotDisabled(int id);
+	public default boolean isSlotEnabled(int id) { return !isSlotDisabled(id); }
 
-	public void setSlotEnabled(int id, boolean enabled);
 	// Vanilla naming (CrafterMenu#setSlotState)
-	public default void setSlotState(int id, boolean enabled) { this.setSlotEnabled(id, enabled); }
+	public void setSlotState(int id, boolean enabled);
 	public default void enableSlot(int id) { this.setSlotState(id, true); }
 	public default void disableSlot(int id) { this.setSlotState(id, false); }
 
