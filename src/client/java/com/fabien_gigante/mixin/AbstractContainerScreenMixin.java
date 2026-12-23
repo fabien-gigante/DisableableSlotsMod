@@ -54,6 +54,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 
 	@Inject(method="slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V", at=@At(value="HEAD"))
 	private void onSlotClick(SlotWidget slotWidget, int slotId, int button, ContainerInput input, CallbackInfo ci) {
+		if (slotWidget == null) return; // quick-craft / carried item release call slotClicked with no slot
 		Slot slot = slotWidget.slot();
 		if (slot instanceof DisableableSlot && !slot.hasItem() && !this.player.isSpectator()) {
 			switch (input) {
